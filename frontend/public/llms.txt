@@ -1,0 +1,44 @@
+# SmartStock — LLM context file
+# https://llmstxt.org
+
+## Project
+SmartStock is a stockout-aware demand intelligence platform for retail store managers.
+
+## What it does
+- Recovers hidden (latent) demand lost during stockout periods using a trained LightGBM Hurdle model
+- Forecasts daily sales demand for the next 7, 14, or 30 days per product
+- Generates intelligent restocking recommendations with urgency tiers
+- Provides stockout frequency, duration, and hourly availability heatmaps
+- Surfaces ML model performance metrics including feature importance
+
+## Model
+- Algorithm: LightGBM Hurdle (two-stage: binary classifier + regressor)
+- Target: demand_est (stockout-corrected daily sales)
+- Validation R²: 0.9962  |  Test R²: 0.9981
+- Validation MAE: 0.0164  |  Test MAE: 0.0125
+- Features: 32 (stockout hours, sales patterns, weather, calendar, category IDs)
+- Training data: 4.5 million rows from FreshRetailNet-50K dataset
+
+## Stack
+- Backend: Python 3.14, FastAPI, LightGBM 4.6
+- Frontend: React 18, Vite 5, Tailwind CSS 3, Recharts
+- API base: https://smartstock.app/api
+
+## Pages
+- / — Executive Dashboard
+- /stockout-analysis — Stockout Analysis
+- /hidden-demand-recovery — Hidden Demand Recovery
+- /demand-forecasting — Demand Forecasting
+- /restocking — Intelligent Restocking
+- /products — Product Explorer
+- /model-performance — Model Performance
+- /insights — AI Insights & Alerts
+- /settings — Settings
+
+## Key API endpoints
+- GET /api/health — connection and model status
+- GET /api/dashboard — KPIs, daily series, alerts
+- GET /api/recover-demand?store=&product=&date= — hourly demand recovery
+- GET /api/forecast?product=&days= — demand forecast with confidence interval
+- GET /api/restock — restocking recommendations
+- GET /api/model-metrics — trained model metrics and feature importance

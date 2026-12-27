@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Frontend
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Large datasets and model files
+*.parquet
+*.joblib
+*.pkl
+
+# Editor
+.vscode/
+
+# Duplicate training artifacts
+stockout_demand_results/*.txt
+stockout_demand_results/*.json
+stockout_demand_results/*.joblib
+stockout_demand_results/*.parquet

@@ -1,0 +1,121 @@
+{
+  "best_model": "LGB Hurdle",
+  "val_metrics": [
+    {
+      "Model": "LGB Hurdle",
+      "MAE": 0.0163739648062465,
+      "RMSE": 0.16323578512173367,
+      "WAPE": 0.00962566780087511,
+      "R2": 0.9962150392674229
+    },
+    {
+      "Model": "LGB Direct",
+      "MAE": 0.018313562399011864,
+      "RMSE": 0.16530821702998744,
+      "WAPE": 0.010765887797452483,
+      "R2": 0.9961183219044433
+    },
+    {
+      "Model": "Random Forest",
+      "MAE": 0.02273176179045003,
+      "RMSE": 0.2541211313223998,
+      "WAPE": 0.013363189069517533,
+      "R2": 0.9908269831005759
+    },
+    {
+      "Model": "LGB Tuned",
+      "MAE": 0.025631967616737184,
+      "RMSE": 0.24313548334586654,
+      "WAPE": 0.015068116261455359,
+      "R2": 0.9916029387166957
+    },
+    {
+      "Model": "XGBoost",
+      "MAE": 0.04902297258377075,
+      "RMSE": 0.6383031544843033,
+      "WAPE": 0.028818851336836815,
+      "R2": 0.9421258568763733
+    }
+  ],
+  "test_metrics": [
+    {
+      "Model": "LGB Hurdle",
+      "MAE": 0.012480534359978984,
+      "RMSE": 0.10118480748053743,
+      "WAPE": 0.008104473331615092,
+      "R2": 0.9980495407639962
+    },
+    {
+      "Model": "LGB Direct",
+      "MAE": 0.014269079987284649,
+      "RMSE": 0.10111138101202831,
+      "WAPE": 0.009265899591163482,
+      "R2": 0.998052370504427
+    },
+    {
+      "Model": "Random Forest",
+      "MAE": 0.018335624515787224,
+      "RMSE": 0.15437395615109187,
+      "WAPE": 0.01190658794091535,
+      "R2": 0.9954600159541617
+    },
+    {
+      "Model": "LGB Tuned",
+      "MAE": 0.020340228585213154,
+      "RMSE": 0.14301240179811997,
+      "WAPE": 0.013208315875995278,
+      "R2": 0.9961036885970871
+    },
+    {
+      "Model": "XGBoost",
+      "MAE": 0.036736685782670975,
+      "RMSE": 0.43193720644208283,
+      "WAPE": 0.02385566756129265,
+      "R2": 0.9644575119018555
+    }
+  ],
+  "best_hpo_params": {
+    "lambda_l1": 0.1,
+    "lambda_l2": 1.0,
+    "min_child_samples": 30
+  },
+  "train_rows": 4500000,
+  "eval_rows": 350000,
+  "feature_count": 32,
+  "features": [
+    "city_id",
+    "store_id",
+    "management_group_id",
+    "first_category_id",
+    "second_category_id",
+    "third_category_id",
+    "product_id",
+    "stockout_hours",
+    "in_stock_hours",
+    "stockout_ratio",
+    "is_full_stockout",
+    "is_partial_stockout",
+    "stockout_peak_hours",
+    "stockout_night_hours",
+    "max_stockout_block",
+    "stock_hour6_22_cnt",
+    "sales_peak_hours",
+    "sales_night_hours",
+    "sales_hour_std",
+    "peak_hour_of_day",
+    "discount",
+    "holiday_flag",
+    "activity_flag",
+    "precpt",
+    "avg_temperature",
+    "avg_humidity",
+    "avg_wind_level",
+    "day_of_week",
+    "day_of_month",
+    "week_of_year",
+    "month",
+    "is_weekend"
+  ],
+  "target": "demand_est",
+  "generated_at": "2026-11-11T13:36:05.037934"
+}
